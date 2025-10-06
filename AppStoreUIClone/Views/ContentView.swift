@@ -8,14 +8,13 @@
 import SwiftUI
 
 struct ContentView: View {
-    private var colorsArr: [Color] = [.red, .green, .yellow, .blue, .orange, .accentColor, .cyan, .brown, .indigo]
-    
+   
     var body: some View {
         ScrollView(showsIndicators: false){
             VStack(spacing: 16) {
                 header
                     .padding(.horizontal)
-                FeaturedCardView2(status: "Happening Now", color: Color.indigo, image: Image(.player))
+                FeaturedCardView(status: "Happening Now", color: Color.indigo, image: Image(.player))
                     .padding(.horizontal)
                 topTrendingView
                     .padding(.horizontal)
@@ -83,7 +82,7 @@ struct ContentView: View {
                 .frame(maxWidth: .infinity,alignment: .leading)
                 .padding(.top)
             
-            FeaturedCardView2(status: "Now Available", color: .green, image: Image(.images))
+            FeaturedCardView(status: "Now Available", color: .green, image: Image(.images))
         }
         .frame(maxWidth: .infinity)
         .frame(maxHeight: .infinity,alignment: .leading)

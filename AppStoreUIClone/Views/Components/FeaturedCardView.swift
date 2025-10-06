@@ -7,7 +7,7 @@
 
 import SwiftUI
 
-struct FeaturedCardView2: View {
+struct FeaturedCardView: View {
     
     let status:String
     let color:Color
@@ -127,5 +127,5 @@ struct FeaturedCardView2: View {
 }
 
 #Preview {
-    FeaturedCardView2(status: "live", color: .red, image: Image(.img))
+    FeaturedCardView(status: "live", color: .red, image: Image(.img))
 }
