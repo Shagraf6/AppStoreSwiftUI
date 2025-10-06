@@ -68,7 +68,7 @@ struct FeaturedCardView: View {
         }
          .foregroundColor(.white)
          .frame(height: 35)
-         .frame(width: .infinity)
+         .frame(maxWidth: .infinity)
     }
     
     var contentDetailsView:some View{

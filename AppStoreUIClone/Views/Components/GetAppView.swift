@@ -21,36 +21,8 @@ struct GetAppView: View {
                         .frame(width: 50, height: 50)
                         .cornerRadius(12)
                     
-                    VStack(spacing: 4){
-                        Text("eFootBalltm")
-                            .font(.system(size: 13,weight: .semibold))
-                            .frame(maxWidth: .infinity,alignment: .leading)
-                            .foregroundColor(Color.white)
-                        
-                        Text("Authentic football game!")
-                            .font(.system(size: 12,weight: .regular))
-                            .frame(maxWidth: .infinity,alignment: .leading)
-                            .foregroundColor(Color.white.opacity(0.6))
-                    }
-                    
-                    VStack(spacing: 4){
-                        Button {
-                            
-                        } label: {
-                            Text("Get")
-                                .font(.system(size: 18,weight: .semibold))
-                                .foregroundColor(Color.white)
-                                .padding(.horizontal,18)
-                                .padding(.vertical,6)
-                                .background(Color.white.opacity(0.4))
-                                .clipShape(.capsule)
-                            
-                        }
-                        Text("In-App Purchases")
-                            .font(.system(size: 8,weight: .light))
-                            .foregroundColor(Color.white.opacity(0.7))
-                    }
-                    .padding(.top,4)
+                    appDescriptionView
+                    getAppButton
                  
                 }
             }
@@ -59,6 +31,41 @@ struct GetAppView: View {
             .background(isBgVisible ?  Color.black.opacity(0.3) : .clear)
         }
         .frame(maxWidth:.infinity,maxHeight: .infinity)
+    }
+    
+    var appDescriptionView:some View{
+        VStack(spacing: 4){
+            Text("eFootBalltm")
+                .font(.system(size: 13,weight: .semibold))
+                .frame(maxWidth: .infinity,alignment: .leading)
+                .foregroundColor(Color.white)
+            
+            Text("Authentic football game!")
+                .font(.system(size: 12,weight: .regular))
+                .frame(maxWidth: .infinity,alignment: .leading)
+                .foregroundColor(Color.white.opacity(0.6))
+        }
+    }
+    
+    var getAppButton:some View{
+        VStack(spacing: 4){
+            Button {
+                
+            } label: {
+                Text("Get")
+                    .font(.system(size: 18,weight: .semibold))
+                    .foregroundColor(Color.white)
+                    .padding(.horizontal,18)
+                    .padding(.vertical,6)
+                    .background(Color.white.opacity(0.4))
+                    .clipShape(.capsule)
+                
+            }
+            Text("In-App Purchases")
+                .font(.system(size: 8,weight: .light))
+                .foregroundColor(Color.white.opacity(0.7))
+        }
+        .padding(.top,4)
     }
 }
 
