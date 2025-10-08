@@ -9,13 +9,19 @@ import SwiftUI
 
 struct ContentView: View {
    
+    @ObservedObject var viewModel = HomeViewModel()
+    
     var body: some View {
         ScrollView(showsIndicators: false){
             VStack(spacing: 16) {
                 header
                     .padding(.horizontal)
-                FeaturedCardView(status: "Happening Now", color: Color.indigo, image: Image(.player))
+//                FeaturedCardView(status: "Happening Now", color: Color.indigo, image: Image(.player))
+//                    .padding(.horizontal)
+              
+                FeaturedCardView(sectionData: viewModel.appData?.storeSections[0], app: viewModel.appData?.storeSections[0].apps[0], color: Color.indigo, image: Image(.player))
                     .padding(.horizontal)
+              
                 topTrendingView
                     .padding(.horizontal)
                 BuildYourWorldView
@@ -27,6 +33,31 @@ struct ContentView: View {
            
         }
         .frame(maxWidth: .infinity,maxHeight: .infinity)
+        .onAppear{
+//            DispatchQueue.global(qos: .userInitiated).async {
+//                viewModel.fetchData { error, data in
+//                    
+//                    if let data {
+//                        print(data)
+//                    }
+//                    else{
+//                        print("error: \(error ?? "couldn't fetch data")")
+//                    }
+//                }
+//                
+//            }
+            
+            
+            Task(priority: .userInitiated) {
+                do{
+                    viewModel.appData = try  await viewModel.fetchDataUsingAsync()
+                    print(viewModel.appData)
+                }
+                catch{
+                    print(error.localizedDescription)
+                }
+            }
+        }
     }
     
     var header:some View{
@@ -47,24 +78,32 @@ struct ContentView: View {
     
     var topTrendingView:some View{
         VStack(spacing: 8){
-            Text("Now Trending".uppercased())
+            Text(viewModel.appData?.storeSections[1].title.uppercased() ?? "Now Trending".uppercased())
                 .font(.caption)
                 .foregroundColor(.white.opacity(0.6))
                 .frame(maxWidth: .infinity,alignment: .leading)
             
             
-            Text("Hot this week")
+            Text(viewModel.appData?.storeSections[1].subtitle ?? "Hot this week")
                 .font(.title)
                 .fontWeight(.heavy)
                 .frame(maxWidth: .infinity,alignment: .leading)
                 .padding(.bottom)
             
-            VStack(spacing: 25){
-                AppItemView(title: "WhatsApp", description: "Chat to multiple people and share things", buttonText: "Get")
-                AppItemView(title: "WhatsApp", description: "Chat to multiple people and share things", buttonText: "Update")
-                AppItemView(title: "WhatsApp", description: "Chat to multiple people and share things", buttonText: "Update")
-                AppItemView(title: "WhatsApp", description: "Chat to multiple people and share things", buttonText: "Get")
-                AppItemView(title: "WhatsApp", description: "Chat to multiple people and share things", buttonText: "Get")
+//            VStack(spacing: 25){
+//                AppItemView(title: "WhatsApp", description: "Chat to multiple people and share things", buttonText: "Get")
+//                AppItemView(title: "WhatsApp", description: "Chat to multiple people and share things", buttonText: "Update")
+//                AppItemView(title: "WhatsApp", description: "Chat to multiple people and share things", buttonText: "Update")
+//                AppItemView(title: "WhatsApp", description: "Chat to multiple people and share things", buttonText: "Get")
+//                AppItemView(title: "WhatsApp", description: "Chat to multiple people and share things", buttonText: "Get")
+//            }
+            
+            if let apps = viewModel.appData?.storeSections[1].apps{
+                VStack(spacing: 25){
+                    ForEach(apps){ app in
+                        AppItemView(app: app, buttonText: "Get")
+                    }
+                }
             }
         }
         .frame(maxWidth: .infinity)
@@ -82,7 +121,9 @@ struct ContentView: View {
                 .frame(maxWidth: .infinity,alignment: .leading)
                 .padding(.top)
             
-            FeaturedCardView(status: "Now Available", color: .green, image: Image(.images))
+            
+            FeaturedCardView(sectionData: viewModel.appData?.storeSections[1], app: viewModel.appData?.storeSections[1].apps[1],  color: .green, image: Image(.images))
+            
         }
         .frame(maxWidth: .infinity)
         .frame(maxHeight: .infinity,alignment: .leading)

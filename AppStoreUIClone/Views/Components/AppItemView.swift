@@ -8,8 +8,12 @@
 import SwiftUI
 
 struct AppItemView: View {
-    let title:String
-    let description:String
+    
+    
+    //let title:String
+    //let description:String
+  
+    let app:AppInfo
     let buttonText:String
     
     var body: some View {
@@ -22,13 +26,13 @@ struct AppItemView: View {
                 .padding(.vertical)
             
             VStack{
-                Text(title)
+                Text(app.name)
                     .font(.subheadline)
                     .fontWeight(.semibold)
                     .frame(maxWidth: .infinity,alignment: .leading)
                     .lineLimit(2)
                 
-                Text(description)
+                Text("Category:\(app.category), Rating: \(app.rating), pricr: \(app.price)")
                     .font(.subheadline)
                     .foregroundColor(Color.white.opacity(0.6))
                     .frame(maxWidth: .infinity,alignment: .leading)
@@ -75,7 +79,7 @@ struct AppItemView: View {
         .frame(height: 60)
     }
 }
-
-#Preview {
-    AppItemView(title: "WhatsApp", description: "Chat to multiple people and share things", buttonText: "Get")
-}
+//
+//#Preview {
+//    AppItemView(title: "WhatsApp", description: "Chat to multiple people and share things", buttonText: "Get")
+//}

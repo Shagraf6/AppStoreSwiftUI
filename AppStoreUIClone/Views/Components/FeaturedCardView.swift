@@ -8,8 +8,8 @@
 import SwiftUI
 
 struct FeaturedCardView: View {
-    
-    let status:String
+    let sectionData:StoreSection?
+    let app: AppInfo?
     let color:Color
     let image : Image
 
@@ -51,7 +51,7 @@ struct FeaturedCardView: View {
     var contentStatusView:some View{
         HStack{
             VStack{
-                Text(status.uppercased())
+                Text(sectionData?.title.uppercased() ?? "Happening Now".uppercased())
                     .font(.caption)
                     .fontWeight(.semibold)
                     .padding()
@@ -75,15 +75,15 @@ struct FeaturedCardView: View {
         VStack{
             HStack{
                 VStack(alignment: .leading,spacing: 4){
-                    Text("Limited-Time Event".uppercased())
+                    Text(app?.category.uppercased() ?? "Limited-TimeEvent".uppercased())
                         .font(.system(size: 12))
                         .frame(maxWidth: .infinity,alignment: .leading)
                         .foregroundColor(Color.white.opacity(0.8))
-                    Text("Liwandouski joins efootball")
+                    Text(app?.name ?? "Liwandouski joins F")
                         .font(.system(size: 20,weight: .heavy))
                         .frame(maxWidth: .infinity,alignment: .leading)
                         .foregroundColor(Color.white)
-                    Text("The 900M downloads and the campaign is on.")
+                    Text(app?.subtitle ?? "The 900M downloads and the campaign is on.")
                         .font(.caption)
                         .frame(maxWidth: .infinity,alignment: .leading)
                         .foregroundColor(Color.white.opacity(0.8))
@@ -126,6 +126,6 @@ struct FeaturedCardView: View {
     }
 }
 
-#Preview {
-    FeaturedCardView(status: "live", color: .red, image: Image(.img))
-}
+//#Preview {
+//    FeaturedCardView(status: "live", color: .red, image: Image(.img))
+//}
